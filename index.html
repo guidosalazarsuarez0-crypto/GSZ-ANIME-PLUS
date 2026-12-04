@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090817">
+<meta name="description" content="GSZ ANIME+ — Tu universo anime">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>GSZ ANIME+</title>
+<style>
+:root{color-scheme:dark;--bg:#090817;--panel:#151329;--muted:#aaa6c4;--pink:#f04ca5;--violet:#8657ff;--line:#ffffff18}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#48207866,transparent 42%),var(--bg);color:#fff;font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#090817ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-size:20px;font-weight:950;letter-spacing:-.8px}.brand span{color:#c19bff}.menu{display:flex;gap:8px;flex-wrap:wrap}.menu button,.btn{border:1px solid var(--line);border-radius:999px;background:#ffffff0c;color:#fff;padding:9px 13px;font-weight:750}
+.menu button.active,.primary{background:linear-gradient(110deg,var(--violet),var(--pink));border:0;color:#fff}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.hero{min-height:310px;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;align-items:end;background:linear-gradient(90deg,#090817 0%,#090817d9 45%,#09081735),radial-gradient(ellipse at 75% 35%,#a33bce99,transparent 42%),radial-gradient(ellipse at 65% 90%,#ed4a9a66,transparent 40%);overflow:hidden}
+.kicker{color:#d7b9ff;font-size:11px;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(38px,8vw,70px);line-height:.95;margin:12px 0}.hero p{color:#d0cbe0;max-width:540px;line-height:1.55}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{cursor:pointer}.primary{padding:12px 18px}.section{margin-top:28px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.head h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:12px}
+.search{width:100%;margin:18px 0;background:#151329;border:1px solid var(--line);border-radius:13px;padding:13px;color:#fff;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#151329}.poster{height:185px;display:grid;place-items:center;font-size:56px;background:linear-gradient(145deg,var(--a),var(--b));position:relative}.poster:after{content:"GSZ ANIME+";position:absolute;bottom:9px;left:10px;font-size:10px;font-weight:900;letter-spacing:1px}.info{padding:11px}.info b{display:block;font-size:14px}.info small{display:block;color:var(--muted);margin-top:5px}
+.panel{padding:18px;border:1px solid var(--line);border-radius:17px;background:#151329;margin-top:14px}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.plan{padding:17px;border:1px solid var(--line);border-radius:15px;background:#100e22}.plan h3{margin:0 0 8px}.plan p{color:#c4bfd5;font-size:13px;line-height:1.5}.tag{font-size:11px;color:#d8bdff;font-weight:900;letter-spacing:1px}
+#adult{display:none;position:fixed;inset:0;z-index:10;background:#080713f5;place-items:center;padding:22px}.gate{max-width:430px;background:#19142a;border:1px solid #a84dba88;border-radius:22px;padding:25px;text-align:center}.gate h2{margin-top:0}.gate p{color:#d0cadd;line-height:1.5}.gate button{margin:6px}
+footer{border-top:1px solid var(--line);padding:22px 16px;color:#8f89a7;font-size:12px;text-align:center}
+.notice{font-size:12px;color:#aaa6c4;line-height:1.5;margin-top:14px}
+@media(max-width:620px){header{align-items:flex-start;flex-direction:column}.menu{width:100%}.menu button{flex:1}.hero{min-height:300px;padding:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:170px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">GSZ <span>ANIME+</span></div>
+ <nav class="menu" aria-label="Secciones">
+  <button class="active" data-tab="inicio">Inicio</button><button data-tab="anime">Anime</button><button data-tab="premium">Premium</button><button data-tab="after">After Dark 18+</button>
+ </nav>
+</header>
+<main>
+ <section class="hero">
+  <div><div class="kicker">TU UNIVERSO ANIME</div><h1>Tu próximo<br>mundo comienza aquí.</h1>
+   <p>Explora aventuras, fantasía, acción y romance en GSZ ANIME+. Crea tu lista y descubre nuevos títulos.</p>
+   <div class="actions"><button class="btn primary" onclick="showTab('anime')">Explorar anime</button><button class="btn" onclick="showTab('premium')">Conocer Premium</button></div>
+  </div>
+ </section>
+ <section class="section" id="content">
+  <div class="head"><h2 id="heading">Recomendados</h2><span class="muted" id="count">Catálogo de demostración</span></div>
+  <input id="search" class="search" placeholder="Buscar anime..." aria-label="Buscar anime">
+  <div class="grid" id="catalog"></div>
+ </section>
+ <section class="section" id="premiumPanel">
+  <div class="head"><h2>Elige tu experiencia</h2><span class="tag">GSZ MEMBERSHIP</span></div>
+  <div class="plans">
+   <article class="plan"><div class="tag">GRATIS</div><h3>GSZ FREE</h3><p>Acceso al catálogo gratuito, navegación y lista de favoritos. Incluye anuncios cuando el servicio esté habilitado.</p><button class="btn" onclick="alert('La cuenta gratuita se habilitará al conectar el sistema de usuarios.')">Crear cuenta</button></article>
+   <article class="plan"><div class="tag">EXPERIENCIA COMPLETA</div><h3>GSZ PREMIUM</h3><p>Catálogo Premium, descargas autorizadas para ver sin conexión y experiencia sin anuncios. El pago se activará al integrar un proveedor seguro.</p><button class="btn primary" onclick="alert('Los pagos aún no están conectados. No realices ningún pago desde esta demo.')">Ver Premium</button></article>
+   <article class="plan"><div class="tag">ÁREA SEPARADA · 18+</div><h3>GSZ AFTER DARK</h3><p>Sección independiente para contenido adulto legal, con verificación de mayoría de edad y controles de acceso antes de habilitarse.</p><button class="btn" onclick="openGate()">Entrar a After Dark</button></article>
+  </div>
+  <p class="notice">Versión inicial de interfaz. Las cuentas, cobros, descargas reales, control parental y verificación de edad requieren un servidor y proveedores integrados. No se procesan pagos ni se distribuye contenido protegido en esta demostración.</p>
+ </section>
+</main>
+<footer>© 2026 GSZ ANIME+ · Tu universo anime · Proyecto independiente</footer>
+<div id="adult">
+ <div class="gate"><div class="tag">GSZ AFTER DARK</div><h2>Acceso exclusivo para mayores de 18 años</h2>
+  <p>Esta área está reservada exclusivamente a adultos. Al continuar declaras que tienes al menos 18 años. Esta pantalla es solo una barrera visual de demostración; la verificación real debe implementarse en el servidor.</p>
+  <button class="btn primary" onclick="confirmAdult()">Tengo 18 años o más</button><button class="btn" onclick="closeGate()">Salir</button>
+ </div>
+</div>
+<script>
+const titles=[
+ {name:"Crónicas del cielo",genre:"Aventura · Fantasía",emoji:"🌌",a:"#30206d",b:"#9b4dce",kind:"Anime"},
+ {name:"El último samurái",genre:"Acción · Drama",emoji:"⚔️",a:"#651f3c",b:"#df6b57",kind:"Anime"},
+ {name:"Academia estelar",genre:"Ciencia ficción",emoji:"🚀",a:"#123d67",b:"#6a63d9",kind:"Anime"},
+ {name:"Reino de los espíritus",genre:"Fantasía · Misterio",emoji:"🦊",a:"#14544d",b:"#4b9d87",kind:"Anime"},
+ {name:"Corazón de dragón",genre:"Aventura",emoji:"🐉",a:"#71321c",b:"#d18a3d",kind:"Anime"},
+ {name:"La ciudad nocturna",genre:"Suspenso",emoji:"🌃",a:"#22264d",b:"#a23d83",kind:"Anime"}
+];
+function render(){let q=document.getElementById('search').value.toLowerCase();let list=titles.filter(x=>x.name.toLowerCase().includes(q)||x.genre.toLowerCase().includes(q));document.getElementById('catalog').innerHTML=list.map(x=>`<article class="card"><div class="poster" style="--a:${x.a};--b:${x.b}">${x.emoji}</div><div class="info"><b>${x.name}</b><small>${x.genre}</small></div></article>`).join('');}
+function showTab(tab){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let names={inicio:'Recomendados',anime:'Catálogo de anime',premium:'Planes de membresía',after:'GSZ AFTER DARK'};document.getElementById('heading').textContent=names[tab]||names.inicio;if(tab==='after')openGate();if(tab==='premium')document.getElementById('premiumPanel').scrollIntoView({behavior:'smooth'});else document.getElementById('content').scrollIntoView({behavior:'smooth'});}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.getElementById('search').addEventListener('input',render);
+function openGate(){document.getElementById('adult').style.display='grid'}
+function closeGate(){document.getElementById('adult').style.display='none'}
+function confirmAdult(){alert('La verificación segura de edad aún no está conectada. El contenido 18+ permanece bloqueado en esta versión.');closeGate()}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
